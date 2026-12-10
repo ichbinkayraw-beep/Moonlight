@@ -29,7 +29,7 @@ RUN rm -rf src
 
 COPY src ./src
 COPY block_types.json ./block_types.json
-RUN cargo build --release
+RUN find src -name '*.rs' -exec touch {} + && cargo build --release
 
 # Runtime stage
 FROM debian:bookworm-slim
