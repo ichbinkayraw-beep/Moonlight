@@ -1,8 +1,9 @@
-export type AuthKind = "android_device" | "jwt" | "email_password"
+export type AuthKind = "steam_ticket" | "jwt" | "email_password"
 
 export type AuthInput =
   | {
-      kind: "android_device"
+      kind: "steam_ticket"
+      steam_ticket: string
       device_id: string | null
     }
   | {
