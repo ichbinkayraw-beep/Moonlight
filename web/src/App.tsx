@@ -248,11 +248,12 @@ function LogLine({ event }: { event: LogEvent }) {
 }
 
 function App() {
-  const [authKind, setAuthKind] = useState<AuthKind>("android_device")
+  const [authKind, setAuthKind] = useState<AuthKind>("steam_ticket")
   const [deviceId, setDeviceId] = useState("")
   const [jwt, setJwt] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [steamTicket, setSteamTicket] = useState("")
   const [dashboardPassword, setDashboardPassword] = useState("")
   const [dashboardStatus, setDashboardStatus] = useState<DashboardAuthStatus | null>(null)
   const [dashboardToken, setDashboardToken] = useState<string | null>(getAuthToken())
@@ -596,10 +597,11 @@ function App() {
       }
     }
     return {
-      kind: "android_device",
+      kind: "steam_ticket",
+      steam_ticket: steamTicket.trim(),
       device_id: deviceId || null,
     }
-  }, [authKind, deviceId, email, jwt, password])
+  }, [authKind, deviceId, email, jwt, password, steamTicket])
 
   const handleConnect = async () => {
     setConnecting(true)
@@ -787,7 +789,7 @@ function App() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="android_device">Android Device</SelectItem>
+                  <SelectItem value="steam_ticket">Steam Ticket</SelectItem>
                   <SelectItem value="jwt">JWT</SelectItem>
                   <SelectItem value="email_password">Email + Password</SelectItem>
                 </SelectContent>
@@ -812,6 +814,19 @@ function App() {
                 </Button>
               </div>
             </div>
+
+            {authKind === "steam_ticket" ? (
+              <div className="grid gap-2">
+                <label className="text-xs text-muted-foreground">Steam Ticket</label>
+                <Textarea
+                  value={steamTicket}
+                  onChange={(event) => setSteamTicket(event.target.value)}
+                  rows={4}
+                  placeholder="1400000..."
+                  className="rounded-xl border-white/10 bg-white/5"
+                />
+              </div>
+            ) : null}
 
             {authKind === "jwt" ? (
               <div className="grid gap-2">
