@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: moonlight
+    runtime: docker
+    plan: starter
+    disk:
+      name: moonlight-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: MOONLIGHT_DATA_DIR
+        value: /app/data
