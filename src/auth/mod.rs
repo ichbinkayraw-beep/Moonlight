@@ -132,6 +132,7 @@ async fn post_json(
     tokio::task::spawn_blocking(move || {
         let agent: ureq::Agent = ureq::Agent::config_builder()
             .timeout_global(Some(timing::http_timeout()))
+            .http_status_as_error(false)
             .build()
             .into();
 
@@ -144,10 +145,11 @@ async fn post_json(
             .send_json(&body)
             .map_err(|error| error.to_string())?;
         let status = response.status();
-        let parsed: Value = response
+        let text = response
             .body_mut()
-            .read_json()
+            .read_to_string()
             .map_err(|error| error.to_string())?;
+        let parsed: Value = serde_json::from_str(&text).unwrap_or_else(|_| Value::String(text.clone()));
 
         logger.transport(
             TransportKind::Http,
@@ -156,6 +158,10 @@ async fn post_json(
             Some(&session_id),
             format!("status={status} body={parsed}"),
         );
+
+        if !status.is_success() {
+            return Err(format!("http status {status}: {parsed}"));
+        }
 
         Ok(parsed)
     })
