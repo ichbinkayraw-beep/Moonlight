@@ -15,6 +15,10 @@ pub enum AuthInput {
     AndroidDevice {
         device_id: Option<String>,
     },
+    SteamTicket {
+        steam_ticket: String,
+        device_id: Option<String>,
+    },
 }
 
 impl AuthInput {
@@ -23,6 +27,7 @@ impl AuthInput {
             Self::Jwt { device_id, .. } => device_id.clone().unwrap_or_default(),
             Self::EmailPassword { device_id, .. } => device_id.clone().unwrap_or_default(),
             Self::AndroidDevice { device_id } => device_id.clone().unwrap_or_default(),
+            Self::SteamTicket { device_id, .. } => device_id.clone().unwrap_or_default(),
         }
     }
 }
